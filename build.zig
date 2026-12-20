@@ -2,7 +2,7 @@ const std = @import("std");
 const Build = std.Build;
 const builtin = @import("builtin");
 
-const emsdk_version = "7.0.0";
+const emsdk_version = "7.0.5";
 
 pub fn build(b: *Build) void {
     const target = b.standardTargetOptions(.{});
@@ -26,6 +26,8 @@ pub fn build(b: *Build) void {
         .target = target,
         .optimize = .fast,
         .emscripten_include = sysroot,
+        .emscripten_pthreads = false,
+        .audio_driver_pulse = if (web) null else @as(?bool, false),
     });
     const sdl_lib = sdl.artifact("SDL2");
 

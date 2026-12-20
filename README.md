@@ -36,7 +36,9 @@ direction. Focus loss, pause, and rally resets cancel active gestures.
 
 ## Desktop
 
-Use **Zig 0.17.1**. SDL **2.32.10** is built from the sources in `deps/sdl2`.
+Use **Zig 0.17.1**. SDL **2.32.10** is fetched from the shared [SDL-zig](https://github.com/mm318/SDL-zig/tree/release-2.32.x)
+package at the commit pinned in `build.zig.zon`. The build preserves its
+single-threaded web configuration and disables PulseAudio on Linux.
 On Ubuntu, install the X11 and OpenGL headers:
 
 ```sh
@@ -61,7 +63,7 @@ zig build install-emsdk
 zig build -Dtarget=wasm32-emscripten -Doptimize=fast run
 ```
 
-The first command installs the **Emscripten 7.0.0** SDK. Tap or click the court
+The first command installs the **Emscripten 7.0.5** SDK. Tap or click the court
 to focus the keyboard. To serve without launching a browser, append
 `-- --no_browser` to the run command.
 
